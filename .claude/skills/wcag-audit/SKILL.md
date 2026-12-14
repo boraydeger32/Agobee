@@ -11,7 +11,7 @@ Dark-luxury themes fail accessibility in predictable ways. Check these in order.
 - Body text on `--agobee-noir` must be `--agobee-ivory` (#F4EFE6 on #0B0B0C ≈ 17:1 ✓).
 - `--agobee-gold` #C6A15B on #0B0B0C ≈ 7.4:1 — passes AA for normal text, but `--agobee-gold-deep` #97742F ≈ 4.2:1 fails normal text (large text/decorative only).
 - Gold gradient text: measure the *darkest* stop against the background.
-- Segment colors: ivory text on crimson #7E1F2B, forest #1F3A2D, navy #1C2440 all pass; gold on crimson is borderline — verify with a contrast tool before shipping.
+- Segment colors: ivory text on red #8F1B22, khaki #55603E, navy #1C2440 all pass; gold on red is borderline — verify with a contrast tool before shipping. Orange #D9620B is a **light** surface: it carries dark ink only (ivory on it ≈ 3.0:1 — fails), so never put gold or ivory text on the outdoor segment color.
 - Verify programmatically: `npx @adobe/leonardo-contrast-colors` or a quick script; never eyeball.
 
 ## 2. Semantic structure

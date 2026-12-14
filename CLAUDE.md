@@ -22,7 +22,7 @@ Load these skills first — they are the source of truth:
 Standard flow: product-owner → project-manager → ui-ux-designer → frontend/backend-engineer → solid-architect + wcag-auditor + qa-engineer reviews.
 
 ## Product architecture
-1. Body Cleansing Wipes (antibacterial, single-use) — segments: Military (black/gold), Daily Life (crimson), Healthcare Institutions, Outdoor/Campers (forest green)
+1. Body Cleansing Wipes (antibacterial, single-use) — segments: Military (khaki green), Daily Life (black/gold), Healthcare Institutions (red), Outdoor/Campers (high-visibility orange). Real packaging photography: `assets/brand/wipe-*.jpg`
 2. Hotel Collection — shampoo, shower gel, conditioner, hair conditioner (330 ml, black/navy + gold), towels
 
 Primary audience is B2B/institutional (military procurement, hospitals, hotel chains, OEM partners); premium consumers second.

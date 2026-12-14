@@ -22,16 +22,20 @@ AGOBEE is a premium personal-care brand ("Pure. Natural.") with a gold bee monog
   --agobee-gold-deep: #97742F;   /* gradient low, borders */
   --agobee-ivory: #F4EFE6;       /* light text on dark, light-section bg */
 
-  /* Segment colors (product lines) — CONFIRMED by the owner (2026-09-23) */
-  --agobee-military: #5F6A41;    /* Military — desert beige/khaki, cream (#EADFB6) ink */
-  --agobee-daily: #0B0B0C;       /* Daily Life — black & gold ink */
-  --agobee-health: #7E1F2B;      /* Healthcare — deep red, ivory ink */
-  --agobee-outdoor: #20402E;     /* Outdoor/Camping — deep forest green, gold ink */
+  /* Segment colors (product lines) — sampled from the PRODUCTION packaging (2026-12-14) */
+  --agobee-military: #55603E;    /* Military — khaki green, cream (#EADFB6) ink */
+  --agobee-daily: #141311;       /* Daily Life — black & gold ink */
+  --agobee-health: #8F1B22;      /* Healthcare — red, ivory ink */
+  --agobee-outdoor: #D9620B;     /* Outdoor/Camping — high-visibility orange, dark ink */
   --agobee-hotel: #1C2440;       /* Hotel Collection — midnight navy */
 }
 ```
 Gold gradient for headings/accents: `linear-gradient(135deg, #E8CE8F 0%, #C6A15B 45%, #97742F 100%)`.
-Packaging source files live in `assets/brand/` (logo.png, wipe-military/daily/green/khaki.png). Transparent logo marks extracted from the real logo: `assets/logo-mark.png` (gold), `logo-mark-ivory.png`, `logo-mark-cream.png`, `logo-full.png` — always use these, never a hand-drawn approximation.
+
+### Packaging photography (real product — use these, never a CSS/AI recreation)
+`assets/brand/wipe-askeri.jpg`, `wipe-gunluk-yasam.jpg`, `wipe-saglik.jpg`, `wipe-outdoor.jpg` — 1000×580 front-face shots of the production sachets, cropped tight to the pack edge (render inside a `border-radius: 10px` frame, `.sachet`). Pack face reads: bee monogram → AGOBEE → PROFESSIONAL CARE → WATERLESS BODY CLEANSING WIPE → four claim icons (no-rinse / alcohol-free / dermatologically tested / botanical extract complex) → SINGLE USE · 1 PCS.
+
+Transparent logo marks extracted from the real logo: `assets/logo-mark.png` (gold), `logo-mark-ivory.png`, `logo-mark-cream.png`, `logo-full.png` — always use these, never a hand-drawn approximation.
 
 ## Typography
 - Display/headings: high-contrast serif — **Cormorant Garamond** or **Playfair Display** (closest web match to the wordmark). Uppercase, letter-spacing 0.15–0.35em for hero titles and section labels.
@@ -47,10 +51,10 @@ Packaging source files live in `assets/brand/` (logo.png, wipe-military/daily/gr
 
 ## Product architecture
 1. **Body Cleansing Wipes (antibacterial, single-use)** — four segments:
-   - Military / Tactical (black-gold)
-   - Daily Life (crimson)
-   - Healthcare Institutions
-   - Outdoor — Mountaineers & Campers (forest green)
+   - Military / Tactical (khaki green pack, cream ink)
+   - Daily Life (black & gold pack)
+   - Healthcare Institutions (red pack, ivory ink)
+   - Outdoor — Mountaineers & Campers (high-visibility orange pack, dark ink)
 2. **Hotel Collection** — Shampoo, Shower Gel, Conditioner, Hair Conditioner (330 ml pump bottles, black & navy with gold engraving), plus branded towels.
 
 ## Tone of voice

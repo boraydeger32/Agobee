@@ -13,11 +13,11 @@
   --ivory: #F4EFE6;
   --ivory-dim: rgba(244, 239, 230, 0.72);
 
-  /* Segments */
-  --seg-military: #0B0B0C;
-  --seg-daily: #7E1F2B;
-  --seg-health: #1E3D4A;
-  --seg-outdoor: #1F3A2D;
+  /* Segments — sampled from the production packaging */
+  --seg-military: #55603E;   /* Askeri — haki yeşili */
+  --seg-daily: #141311;      /* Günlük Yaşam — siyah/altın */
+  --seg-health: #8F1B22;     /* Sağlık Kurumları — kırmızı */
+  --seg-outdoor: #D9620B;    /* Dağcı & Kampçı — turuncu */
   --seg-hotel: #1C2440;
 
   /* Effects */
@@ -380,84 +380,29 @@ html.nav-open .scroll-hint { opacity: 0 !important; visibility: hidden !importan
 }
 .btn-dark:hover { background: #F4EFE6; color: #151310; border-color: #F4EFE6; }
 
-/* ---------- Sachet (packaging recreation) ---------- */
+/* ---------- Sachet (real packaging photography) ---------- */
 .sachet {
-  aspect-ratio: 16 / 9.2;
+  aspect-ratio: 1000 / 574;
   border-radius: 10px;
   position: relative;
-  display: grid;
-  place-items: center;
   overflow: hidden;
+  background: var(--noir);
   box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.8);
-  background:
-    radial-gradient(ellipse 80% 90% at 50% 18%, rgba(255, 255, 255, 0.07), transparent 55%),
-    var(--sachet-bg, var(--noir));
 }
-.sachet::before {
-  content: "";
-  position: absolute;
-  inset: 10px;
-  border: 1px solid var(--sachet-line, var(--hairline));
-  border-radius: 5px;
-  pointer-events: none;
+.sachet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
+/* Hairline edge so the pack reads as an object, not a flat tile */
 .sachet::after {
   content: "";
   position: absolute;
-  inset: 15px;
-  border: 1px solid var(--sachet-line, var(--hairline));
-  opacity: 0.45;
-  border-radius: 3px;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(244, 239, 230, 0.08);
   pointer-events: none;
-}
-.sachet-inner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  display: grid;
-  justify-items: center;
-  gap: 7px;
-  color: var(--sachet-ink, var(--gold));
-  padding: 24px;
-}
-.sachet-inner svg { width: 30px; color: inherit; }
-.sachet-brand {
-  font-family: var(--serif);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
-  line-height: 1;
-  margin-top: 4px;
-}
-.sachet-sub {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 10px;
-  letter-spacing: 0.34em;
-  text-indent: 0.34em;
-  text-transform: uppercase;
-  opacity: 0.95;
-}
-.sachet-sub::before, .sachet-sub::after {
-  content: "";
-  width: 26px; height: 1px;
-  background: currentColor;
-  opacity: 0.7;
-}
-.sachet-micro {
-  font-size: 8.5px;
-  letter-spacing: 0.4em;
-  text-indent: 0.4em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-.sachet-product {
-  margin-top: 10px;
-  font-size: 11px;
-  letter-spacing: 0.32em;
-  text-indent: 0.32em;
-  text-transform: uppercase;
 }
 
 /* ---------- Segment cards ---------- */
@@ -644,6 +589,64 @@ html.nav-open .scroll-hint { opacity: 0 !important; visibility: hidden !importan
   text-indent: 0.3em;
   text-transform: uppercase;
   color: rgba(244, 239, 230, 0.65);
+}
+
+/* ---------- References / partner logos ---------- */
+.ref-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(28px, 4vw, 52px);
+  max-width: 880px;
+  margin-inline: auto;
+}
+.ref-card {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+}
+/* White plaque: both partner marks are dark-ink logos, unreadable on noir */
+.ref-plaque {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 6;
+  padding: clamp(24px, 3.5vw, 40px);
+  background: #FFFFFF;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+  transition: transform 0.5s var(--ease-lux), border-color 0.4s, box-shadow 0.5s var(--ease-lux);
+}
+.ref-plaque img { width: 100%; max-width: 300px; height: auto; }
+.ref-card:hover .ref-plaque,
+.ref-card:focus-visible .ref-plaque {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 28px 56px -24px rgba(0, 0, 0, 0.95);
+}
+.ref-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-indent: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ref-name svg {
+  width: 12px; height: 12px;
+  flex: none;
+  opacity: 0.8;
+  transition: transform 0.4s var(--ease-lux);
+}
+.ref-card:hover .ref-name svg { transform: translate(2px, -2px); }
+.ref-meta {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ivory-dim);
+  max-width: 34ch;
 }
 
 /* ---------- Segment page hero ---------- */
@@ -903,7 +906,6 @@ html.nav-open .scroll-hint { opacity: 0 !important; visibility: hidden !importan
 
 /* ---------- Brand mark images (real logo) ---------- */
 .brand img { width: 38px; height: auto; display: block; }
-.sachet-inner img { width: 34px; height: auto; }
 .bottle img { width: 26px; height: auto; }
 img.hero-bee, img.footer-bee { height: auto; }
 
